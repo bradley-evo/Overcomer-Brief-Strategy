@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overcomer — Content Strategy</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: text; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #f0f0f0; line-height: 1.6; }
+
+.header { background: linear-gradient(135deg, #1a0a2e 0%, #0d1a0d 50%, #1a0a0a 100%); padding: 48px 32px 40px; border-bottom: 1px solid #222; }
+.header-badge { display: inline-block; background: #2a1a4a; color: #a78bfa; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 16px; border: 1px solid #3d2b6b; }
+.header h1 { font-size: 36px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+.header h1 span { color: #7c3aed; }
+.header-sub { color: #888; font-size: 14px; margin-bottom: 24px; }
+.header-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+.meta-pill { background: #111; border: 1px solid #222; border-radius: 20px; padding: 6px 14px; font-size: 12px; color: #aaa; }
+.meta-pill strong { color: #e0e0e0; }
+
+.lang-warning { background: #1a1000; border: 1px solid #3d2800; border-left: 3px solid #f59e0b; padding: 14px 20px; margin: 24px 32px; border-radius: 8px; font-size: 13px; color: #fbbf24; }
+.lang-warning strong { color: #f59e0b; display: block; margin-bottom: 4px; }
+
+.nav { padding: 20px 32px; border-bottom: 1px solid #1a1a1a; display: flex; gap: 8px; flex-wrap: wrap; }
+.nav-btn { background: #111; border: 1px solid #222; color: #aaa; font-size: 12px; padding: 6px 12px; border-radius: 6px; cursor: pointer; transition: all 0.15s; }
+.nav-btn:hover, .nav-btn.active { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+
+.container { max-width: 960px; margin: 0 auto; padding: 32px; }
+
+.format-card { background: #0f0f0f; border: 1px solid #1e1e1e; border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+.format-header { padding: 20px 24px; cursor: pointer; display: flex; align-items: center; gap: 16px; transition: background 0.15s; }
+.format-header:hover { background: #141414; }
+.format-num { background: #7c3aed; color: #fff; font-size: 13px; font-weight: 700; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.format-title-block { flex: 1; }
+.format-name { font-size: 17px; font-weight: 600; color: #f0f0f0; }
+.format-meta { font-size: 12px; color: #666; margin-top: 2px; }
+.format-tags { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.tag { font-size: 10px; font-weight: 600; letter-spacing: 0.5px; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; }
+.tag-faith { background: #1a1000; color: #f59e0b; border: 1px solid #3d2800; }
+.tag-edu { background: #001a2e; color: #60a5fa; border: 1px solid #003d6b; }
+.tag-raw { background: #1a001a; color: #e879f9; border: 1px solid #3d003d; }
+.tag-sci { background: #001a0a; color: #4ade80; border: 1px solid #003d1a; }
+.chevron { color: #444; font-size: 18px; transition: transform 0.2s; flex-shrink: 0; }
+.chevron.open { transform: rotate(180deg); }
+
+.format-body { display: none; padding: 0 24px 24px; border-top: 1px solid #1a1a1a; }
+.format-body.open { display: block; }
+
+.section { margin-top: 24px; }
+.section-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #7c3aed; margin-bottom: 10px; }
+
+.ref-link { display: inline-flex; align-items: center; gap: 8px; background: #111; border: 1px solid #222; border-radius: 8px; padding: 8px 14px; font-size: 13px; color: #60a5fa; text-decoration: none; }
+.ref-link:hover { border-color: #60a5fa; }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.info-box { background: #111; border: 1px solid #1e1e1e; border-radius: 8px; padding: 12px 14px; }
+.info-box .label { font-size: 11px; color: #555; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+.info-box .value { font-size: 13px; color: #ccc; }
+
+.film-block { background: #0a0a14; border: 1px solid #1a1a2e; border-radius: 8px; padding: 16px; }
+.film-block p { font-size: 13px; color: #bbb; margin-bottom: 8px; line-height: 1.7; }
+.film-block p:last-child { margin-bottom: 0; }
+.film-step { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; }
+.film-step-num { background: #1e1e3a; color: #818cf8; font-size: 11px; font-weight: 700; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+.film-step p { margin: 0; }
+
+.script-block { background: #050505; border: 1px solid #1a1a1a; border-radius: 8px; padding: 20px; font-size: 14px; line-height: 1.9; color: #d0d0d0; }
+.script-block em { color: #666; font-style: italic; }
+.script-block .stage { color: #7c3aed; font-style: italic; font-size: 12px; }
+
+.hooks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hook-card { background: #0d0d0d; border: 1px solid #1e1e1e; border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #ccc; line-height: 1.5; position: relative; }
+.hook-card.best { border-color: #3d2b6b; background: #0d0a1a; }
+.hook-card.best::before { content: ‘★ STRONGEST’; position: absolute; top: -1px; right: 10px; background: #7c3aed; color: #fff; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 0 0 4px 4px; letter-spacing: 0.5px; }
+
+.notes-block { background: #0a0a0a; border: 1px solid #1e1e1e; border-radius: 8px; padding: 16px; }
+.note-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 13px; color: #bbb; align-items: flex-start; }
+.note-item:last-child { margin-bottom: 0; }
+.note-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.note-item.critical { color: #fbbf24; }
+.note-item.critical .note-icon { color: #f59e0b; }
+
+.divider { height: 1px; background: #1a1a1a; margin: 20px 0; }
+
+.outreach-section { background: #0f0f0f; border: 1px solid #1e1e1e; border-radius: 14px; padding: 28px; margin-top: 32px; }
+.outreach-title { font-size: 20px; font-weight: 700; color: #f0f0f0; margin-bottom: 20px; }
+.outreach-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.outreach-tab { background: #111; border: 1px solid #222; color: #777; font-size: 12px; padding: 7px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.outreach-tab.active { background: #7c3aed; color: #fff; border-color: #7c3aed; }
+.outreach-msg { background: #080808; border: 1px solid #1a1a1a; border-radius: 10px; padding: 20px; font-size: 13px; line-height: 1.8; color: #ccc; white-space: pre-wrap; display: none; }
+.outreach-msg.active { display: block; }
+
+@media (max-width: 640px) {
+.info-grid, .hooks-grid { grid-template-columns: 1fr; }
+.header { padding: 32px 20px; }
+.container { padding: 20px; }
+.nav { padding: 16px 20px; }
+.lang-warning { margin: 16px 20px; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">EVO Marketing — Internal Strategy Doc</div>
+  <h1><span>Overcomer</span> App — Content Strategy</h1>
+  <div class="header-sub">TikTok + Instagram + Facebook | Faith-Based Recovery | Organic UGC</div>
+  <div class="header-meta">
+    <div class="meta-pill"><strong>Formats:</strong> 6</div>
+    <div class="meta-pill"><strong>Platforms:</strong> TikTok · IG · Facebook</div>
+    <div class="meta-pill"><strong>Audience:</strong> Adult Males 20–35</div>
+    <div class="meta-pill"><strong>Tone:</strong> Mixed — Faith + Self-Improvement</div>
+    <div class="meta-pill"><strong>CTA:</strong> Download Overcomer</div>
+  </div>
+</div>
+
+<div class="lang-warning">
+  <strong>🌽 LANGUAGE RULE — NON-NEGOTIABLE</strong>
+  Never say "porn" on camera or in captions. Always say "corn" or "adult content." TikTok will restrict or ban the account. This applies to every format, every creator, every time.
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="expandAll()">Expand All</button>
+  <button class="nav-btn" onclick="collapseAll()">Collapse All</button>
+  <span style="color:#333;padding:6px 0;">|</span>
+  <button class="nav-btn" onclick="scrollTo('f1')">F1 — Awareness</button>
+  <button class="nav-btn" onclick="scrollTo('f2')">F2 — Candle</button>
+  <button class="nav-btn" onclick="scrollTo('f3')">F3 — 6 Steps</button>
+  <button class="nav-btn" onclick="scrollTo('f4')">F4 — Samson</button>
+  <button class="nav-btn" onclick="scrollTo('f5')">F5 — Confessional</button>
+  <button class="nav-btn" onclick="scrollTo('f6')">F6 — Brain Scan</button>
+  <button class="nav-btn" onclick="scrollTo('outreach')">Outreach</button>
+</div>
+
+<div class="container">
+
+  <!-- FORMAT 1 -->
+
+  <div class="format-card" id="f1">
+    <div class="format-header" onclick="toggle('f1')">
+      <div class="format-num">1</div>
+      <div class="format-title-block">
+        <div class="format-name">Spreading Awareness</div>
+        <div class="format-meta">Stat-led talking head · Educational · Discovery angle</div>
+      </div>
+      <div class="format-tags">
+        <span class="tag tag-edu">Educational</span>
+      </div>
+      <div class="chevron open" id="f1-chev">▾</div>
+    </div>
+    <div class="format-body open" id="f1-body">
+      <div class="section">
+        <div class="section-label">Reference Video</div>
+        <a class="ref-link" href="https://www.instagram.com/reel/DUmrLOukQud/" target="_blank">▶ Instagram Reel — "I Made X in Y" Format</a>
+      </div>
+      <div class="section">
+        <div class="info-grid">
+          <div class="info-box"><div class="label">Audience</div><div class="value">Men 22–35 in self-improvement / wellness space</div></div>
+          <div class="info-box"><div class="label">Tone</div><div class="value">Calm, credible, matter-of-fact. Not preachy.</div></div>
+          <div class="info-box"><div class="label">Setting</div><div class="value">Clean, minimal, well-lit. Neutral background.</div></div>
+          <div class="info-box"><div class="label">Runtime</div><div class="value">40–60 seconds</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">How to Film</div>
+        <div class="film-block">
+          <div class="film-step"><div class="film-step-num">1</div><p>Film straight-on, eye level. Clean background — wall, bookshelf, nothing distracting. Good natural or ring light on the face.</p></div>
+          <div class="film-step"><div class="film-step-num">2</div><p>No intro, no "hey guys." Open directly on the hook stat. Let it land before moving on — pause 1 full second after the hook.</p></div>
+          <div class="film-step"><div class="film-step-num">3</div><p>Add text overlays on screen for key stats (e.g. "40M+ people" or the California stat). Use native TikTok/IG caption style — white text, black outline.</p></div>
+          <div class="film-step"><div class="film-step-num">4</div><p>Slow, deliberate delivery. You're informing, not selling. Every pause is retention. Don't rush.</p></div>
+          <div class="film-step"><div class="film-step-num">5</div><p>At the app mention — no hard sell. Casual mention, keep the same tone. Let restraint do the work.</p></div>
+          <div class="film-step"><div class="film-step-num">6</div><p>Auto captions ON for the entire video.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Script</div>
+        <div class="script-block">
+          <span class="stage">[Open cold — no intro. Deliver stat directly to camera]</span><br><br>
+          There are more people addicted to corn than there are people living in California.<br><br>
+          And the wild thing is, nobody talks about it. Like, at all.<br><br>
+          And it's not because people aren't struggling — it's because there's genuinely nowhere to go.<br><br>
+          <span class="stage">[Slow down here. Let this land.]</span><br><br>
+          Corn addiction rewires the brain the same way substances do. Therapists know it. Researchers know it. But the mainstream wellness space has basically ignored it.<br><br>
+          So I went looking for what actually exists to help people with this. And I found something.<br><br>
+          <span class="stage">[Natural pause — like you discovered it yourself]</span><br><br>
+          It's an app called Overcomer. It's not just a content blocker — it's a full recovery program. Accountability tools, community, progress tracking. It treats it like the addiction it actually is.<br><br>
+          And the reviews speak for themselves — people are hitting streaks they've never hit before because they finally have structure and support.<br><br>
+          If you know someone dealing with this, or you've been curious about what's out there, check it out. It's worth knowing it exists.
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Text Hooks (On Screen)</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">more people are addicted to 🌽 than live in california 🤯</div>
+          <div class="hook-card best">the wellness space built apps for everything except this</div>
+          <div class="hook-card">🌽 addiction rewires your brain the same way cocaine does</div>
+          <div class="hook-card">nobody talks about 🌽 addiction. here's why that's a problem</div>
+          <div class="hook-card">there's finally an app built specifically for this</div>
+          <div class="hook-card">the average guy first encounters 🌽 at 11. and there's been almost no support built around that</div>
+          <div class="hook-card">we have apps for anxiety, sleep, sobriety… but not this. until now</div>
+          <div class="hook-card">imagine going to google for help with this and finding almost nothing</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Spoken Hooks</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">"There are more people addicted to corn than there are people living in California. And almost nobody is talking about it."</div>
+          <div class="hook-card best">"Corn rewires the brain's dopamine system the same way cocaine does. That's not an opinion — that's neuroscience."</div>
+          <div class="hook-card">"Nobody talks about corn addiction. Not because it's rare — because everyone assumes nobody else deals with it."</div>
+          <div class="hook-card">"We have apps for anxiety, sleep, sobriety, therapy — but one of the most common behavioral addictions has been completely ignored by the wellness industry."</div>
+          <div class="hook-card">"I genuinely didn't know there was a full recovery program built specifically for corn addiction until I came across this."</div>
+          <div class="hook-card">"The recovery space is years behind on this. There's AA, there's sobriety apps — but this specific addiction has been left out of almost all of it."</div>
+          <div class="hook-card">"The wellness space has an app for basically everything — except this. And someone finally built one."</div>
+          <div class="hook-card">"If you know someone who's been struggling with this quietly — this is the first thing I'd actually send them."</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Execution Notes</div>
+        <div class="notes-block">
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>NEVER say "porn" — always "corn" or "adult content." No exceptions.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Do NOT open with your name, a greeting, or any intro. Start cold on the hook stat.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Do NOT claim you personally used/recovered with the app. Frame it as something you discovered and are sharing.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Add text overlay for the hook stat — it doubles as a scroll-stopper for silent viewers.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Pauses are your best retention tool. Don't fill silence — let the weight of what you're saying land.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Auto captions ON the entire video.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>The app mention should feel like a casual discovery, not a sales pitch. Restraint = credibility.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT 2 -->
+
+  <div class="format-card" id="f2">
+    <div class="format-header" onclick="toggle('f2')">
+      <div class="format-num">2</div>
+      <div class="format-title-block">
+        <div class="format-name">Candle Format</div>
+        <div class="format-meta">Faith-based · Intimate · Screen recording overlay · Under 60s</div>
+      </div>
+      <div class="format-tags">
+        <span class="tag tag-faith">Faith</span>
+      </div>
+      <div class="chevron open" id="f2-chev">▾</div>
+    </div>
+    <div class="format-body open" id="f2-body">
+      <div class="section">
+        <div class="section-label">Reference Video</div>
+        <a class="ref-link" href="https://www.instagram.com/p/DUjyYlUDYPw/" target="_blank">▶ Instagram Post — Candle Format Blueprint</a>
+      </div>
+      <div class="section">
+        <div class="info-grid">
+          <div class="info-box"><div class="label">Audience</div><div class="value">Faith-driven men. Caleb persona — cares about marriage, God, integrity.</div></div>
+          <div class="info-box"><div class="label">Tone</div><div class="value">Warm, intimate, like a late-night conversation. Passionate but calm.</div></div>
+          <div class="info-box"><div class="label">Setting</div><div class="value">Dim room. Lit candle(s) in foreground or frame. Soft warm lighting ONLY.</div></div>
+          <div class="info-box"><div class="label">Runtime</div><div class="value">Under 60 seconds. Shorter = better. Target 45s.</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">How to Film</div>
+        <div class="film-block">
+          <div class="film-step"><div class="film-step-num">1</div><p>Dim room, one or two candles lit — they should be visible in frame. This is the visual hook. Feels like a quiet, intentional moment, not a studio setup.</p></div>
+          <div class="film-step"><div class="film-step-num">2</div><p>Camera at eye level or slightly below. Creator centered. Warm, close framing — not wide. This format is intimate.</p></div>
+          <div class="film-step"><div class="film-step-num">3</div><p>Calming background music — low volume. Something ambient, not upbeat. Should feel like a prayer/journal moment.</p></div>
+          <div class="film-step"><div class="film-step-num">4</div><p>At the app mention: cut in a 3–5 second screen recording of the Overcomer app. Clean showcase — not full screen over the whole video. Drop it in, then cut back to creator. Do NOT overlay it the entire time.</p></div>
+          <div class="film-step"><div class="film-step-num">5</div><p>Delivery should feel like the creator is talking to one specific person who's struggling tonight. Not a speech. A conversation.</p></div>
+          <div class="film-step"><div class="film-step-num">6</div><p>Text hook on screen at the very start — use one of the hook options below. Candle visual is the scroll-stopper; text hook is what keeps them.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Script</div>
+        <div class="script-block">
+          <span class="stage">[Candle visible in frame. Warm lighting. Open directly on text hook — then speak]</span><br><br>
+          If you skip this video, you can keep telling yourself you'll quit corn "one day."<br><br>
+          But let's be real… that day never magically shows up.<br><br>
+          If you're actually serious about protecting your future marriage, your walk with God, and your integrity… stay here.<br><br>
+          Let's talk. Freedom doesn't come from motivation. It comes from daily obedience — and you don't build that alone.<br><br>
+          Fighting by yourself is exhausting. And sometimes you don't want to tell anyone.<br><br>
+          <span class="stage">[Cut to 3–5 second clean screen recording of Overcomer app — streak tracking, daily check-in screen — then cut back to creator]</span><br><br>
+          One thing that's been helping me is the Overcomer app. It gives you daily encouragement, structure, streak tracking, and real accountability — so you're not fighting alone or relying on willpower.<br><br>
+          Your brain doesn't change because you prayed once. It changes because you keep showing up. Especially when it's uncomfortable.<br><br>
+          When night hits and temptation feels familiar, your brain will try to pull you back to what it knows.<br><br>
+          That's why you need structure. You need accountability.<br><br>
+          <span class="stage">[Look directly into camera]</span><br><br>
+          Save this video and send it to yourself. Take two minutes to download Overcomer and start choosing freedom daily.<br><br>
+          This isn't about being perfect. It's about choosing freedom every day. That's how men actually quit. And that's how this year becomes different.
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Text Hooks (On Screen)</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">this year decides if 🌽 comes with you or gets left behind</div>
+          <div class="hook-card best">the man you become this year doesn't watch 🌽 anymore</div>
+          <div class="hook-card">this is the year you stop fighting 🌽 alone</div>
+          <div class="hook-card">your future marriage is being decided right now</div>
+          <div class="hook-card">the 🌽 cycle ends here</div>
+          <div class="hook-card">almost didn't post this… but someone needed to hear it</div>
+          <div class="hook-card">freedom doesn't come from motivation. it comes from this</div>
+          <div class="hook-card">if you're struggling tonight, this is for you</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Spoken Hooks</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">"If you skip this video, you can keep telling yourself you'll quit corn one day. But let's be real — that day never magically shows up."</div>
+          <div class="hook-card best">"If you're actually serious about protecting your future marriage, your walk with God, and your integrity — stay here."</div>
+          <div class="hook-card">"Freedom doesn't come from motivation. It comes from daily obedience. And you don't build that alone."</div>
+          <div class="hook-card">"Fighting this by yourself is exhausting. And sometimes you don't want to tell anyone."</div>
+          <div class="hook-card">"Your brain doesn't change because you prayed once. It changes because you keep showing up."</div>
+          <div class="hook-card">"When night hits and temptation feels familiar, your brain will try to pull you back to what it knows."</div>
+          <div class="hook-card">"This isn't about being perfect. It's about choosing freedom every single day."</div>
+          <div class="hook-card">"That's how men actually quit. And that's how this year becomes different."</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Execution Notes</div>
+        <div class="notes-block">
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Candle MUST be lit and visible in frame. If there's no candle, this is not the Candle Format. Don't film in a bright room.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Screen recording overlay: 3–5 seconds only. Clean showcase of app UI. Do NOT overlay it across the whole video — that kills the intimacy.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Background music must be LOW — barely audible. It's atmosphere, not a soundtrack. If it's competing with your voice, it's too loud.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Delivery = one-on-one, not a speech. You're talking to the one guy watching at 11pm who's fighting tonight.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Keep it under 60 seconds. Every second you add loses you the audience that needs it most.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Faith language is intentional here — "walk with God," "obedience," "integrity." Don't water it down.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT 3 -->
+
+  <div class="format-card" id="f3">
+    <div class="format-header" onclick="toggle('f3')">
+      <div class="format-num">3</div>
+      <div class="format-title-block">
+        <div class="format-name">6 Steps to Defeat Lust</div>
+        <div class="format-meta">Faith + discipline listicle · Direct to camera · juan.cortez3 framework</div>
+      </div>
+      <div class="format-tags">
+        <span class="tag tag-faith">Faith</span>
+        <span class="tag tag-edu">Educational</span>
+      </div>
+      <div class="chevron open" id="f3-chev">▾</div>
+    </div>
+    <div class="format-body open" id="f3-body">
+      <div class="section">
+        <div class="section-label">Reference Video</div>
+        <a class="ref-link" href="https://www.tiktok.com/@juan.cortez3/video/7536340443605339422" target="_blank">▶ TikTok — @juan.cortez3 — 6 Steps Format</a>
+      </div>
+      <div class="section">
+        <div class="info-grid">
+          <div class="info-box"><div class="label">Audience</div><div class="value">Men seeking practical, faith-rooted action steps. Daniel + Caleb personas.</div></div>
+          <div class="info-box"><div class="label">Tone</div><div class="value">Confident, grounded, direct. Like a mentor who's been through it.</div></div>
+          <div class="info-box"><div class="label">Setting</div><div class="value">Clean background. Simple setup. Creator is the visual — not the environment.</div></div>
+          <div class="info-box"><div class="label">Runtime</div><div class="value">45–75 seconds</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">How to Film</div>
+        <div class="film-block">
+          <div class="film-step"><div class="film-step-num">1</div><p>Direct to camera, eye level. Clean minimal background. Good lighting — face fully lit, no shadows.</p></div>
+          <div class="film-step"><div class="film-step-num">2</div><p>Open with the spoken hook — no intro, no hesitation. Deliver it like a statement of fact.</p></div>
+          <div class="film-step"><div class="film-step-num">3</div><p>Each step gets a numbered text overlay on screen as you say it: "Step 1," "Step 2," etc. Match the reference — the numbers on screen drive retention as people wait to see what comes next.</p></div>
+          <div class="film-step"><div class="film-step-num">4</div><p>Pacing: medium. Not rushed. Each step gets 1–2 sentences of explanation — don't over-expand. Keep moving.</p></div>
+          <div class="film-step"><div class="film-step-num">5</div><p>Step 6 (the Overcomer mention) should feel like the natural conclusion — the tool that ties everything together. Not an ad. A recommendation.</p></div>
+          <div class="film-step"><div class="film-step-num">6</div><p>Auto captions ON. Numbered text overlays for each step ON.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Script</div>
+        <div class="script-block">
+          <span class="stage">[Open cold — no intro. Deliver hook directly to camera]</span><br><br>
+          I'm gonna give you six steps to actually defeat lust.<br><br>
+          <span class="stage">[Text overlay: STEP 1]</span><br>
+          Step one — redirect your focus. The moment the urge hits, shift your mind to something productive. Don't sit with it. Move.<br><br>
+          <span class="stage">[Text overlay: STEP 2]</span><br>
+          Step two — eliminate your triggers. You know what they are. Limit your screen time, cut the apps that lead you there. You can't white-knuckle your way past what you're constantly walking toward.<br><br>
+          <span class="stage">[Text overlay: STEP 3]</span><br>
+          Step three — pray. Every time those thoughts come, pray. Not as a last resort — as a first response. This is what builds a stronger mind over time.<br><br>
+          <span class="stage">[Text overlay: STEP 4]</span><br>
+          Step four — train your body. Physical exercise disciplines your brain and changes the way you think. You cannot be mentally weak and physically strong for long. Pick one.<br><br>
+          <span class="stage">[Text overlay: STEP 5]</span><br>
+          Step five — guard your eyes. Start looking at people with compassion instead of lust. Look for who they are, not what they look like. This rewires how your brain processes attraction over time.<br><br>
+          <span class="stage">[Text overlay: STEP 6]</span><br>
+          Step six — get accountability. And I mean real accountability. Not just telling a friend. An app called Overcomer has been the thing for a lot of guys I know — streak tracking, daily structure, AI support when urges hit, so you're not fighting alone at 11pm with nothing but willpower.<br><br>
+          <span class="stage">[Look into camera — close with purpose]</span><br><br>
+          You've got one life. Find your purpose in it. Gotta love life.
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Text Hooks (On Screen)</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">6 steps to actually defeat lust 👇</div>
+          <div class="hook-card best">if you've tried to quit 🌽 and failed, watch this</div>
+          <div class="hook-card">most men try to quit 🌽 with willpower alone. here's why that fails</div>
+          <div class="hook-card">the 6 things that actually work when urges hit</div>
+          <div class="hook-card">step 6 is the one nobody talks about</div>
+          <div class="hook-card">this is what quitting 🌽 actually looks like in practice</div>
+          <div class="hook-card">6 steps every man dealing with lust needs to hear</div>
+          <div class="hook-card">you don't need more motivation. you need these 6 things</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Spoken Hooks</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">"I'm gonna give you six steps to actually defeat lust."</div>
+          <div class="hook-card best">"Most men try to quit corn with willpower alone. Here's why that never works — and what does."</div>
+          <div class="hook-card">"If you've tried to quit and kept relapsing, this is why. And here's what changes it."</div>
+          <div class="hook-card">"Six things. If you actually do all six of these, you will win this fight."</div>
+          <div class="hook-card">"Nobody gives practical steps for this. So here are six."</div>
+          <div class="hook-card">"Step six is the one that makes all the other five actually stick."</div>
+          <div class="hook-card">"If you're serious about quitting corn, this is the framework. Six steps."</div>
+          <div class="hook-card">"Willpower isn't the answer. Structure is. Here are six ways to build it."</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Execution Notes</div>
+        <div class="notes-block">
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Numbered text overlays for EVERY step — this is what drives retention. People stay to see all 6. Don't skip this.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Step 6 is the Overcomer mention — it must feel like a natural conclusion, not a sponsored drop. Keep the same tone as the other 5 steps.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Watch the reference video before filming — mirror juan.cortez3's delivery energy exactly. Confident, grounded, no fluff.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Don't over-explain any single step. 1–2 sentences max per step, then move. Momentum drives completion rate.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Auto captions ON. Faith language (pray, lust, God) is intentional — keep it.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT 4 -->
+
+  <div class="format-card" id="f4">
+    <div class="format-header" onclick="toggle('f4')">
+      <div class="format-num">4</div>
+      <div class="format-title-block">
+        <div class="format-name">Samson Bible Story</div>
+        <div class="format-meta">Heavy faith monologue · Strong man identity · popcornwithtom framework</div>
+      </div>
+      <div class="format-tags">
+        <span class="tag tag-faith">Faith</span>
+      </div>
+      <div class="chevron open" id="f4-chev">▾</div>
+    </div>
+    <div class="format-body open" id="f4-body">
+      <div class="section">
+        <div class="section-label">Reference Video</div>
+        <a class="ref-link" href="https://www.tiktok.com/@popcornwithtom/video/7626201137967942943" target="_blank">▶ TikTok — @popcornwithtom — Samson Format</a>
+      </div>
+      <div class="section">
+        <div class="info-grid">
+          <div class="info-box"><div class="label">Audience</div><div class="value">Faith-driven men who see themselves as strong but are losing this fight. Caleb + Marcus personas.</div></div>
+          <div class="info-box"><div class="label">Tone</div><div class="value">Preacher energy. Storytelling. Gravitas. The weight of scripture applied to today.</div></div>
+          <div class="info-box"><div class="label">Setting</div><div class="value">Simple, distraction-free. Creator and the story are everything. Outdoor or clean indoor both work.</div></div>
+          <div class="info-box"><div class="label">Runtime</div><div class="value">60–90 seconds</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">How to Film</div>
+        <div class="film-block">
+          <div class="film-step"><div class="film-step-num">1</div><p>Direct to camera. Medium frame — chest up. The story is everything here, so delivery is the whole game.</p></div>
+          <div class="film-step"><div class="film-step-num">2</div><p>Open with the hook line like a statement of fact — no buildup, no "so today I want to talk about." Cut straight in.</p></div>
+          <div class="film-step"><div class="film-step-num">3</div><p>Tell the Samson story with conviction — not like you're reading a Bible lesson. Like you're telling your friend about someone they need to know about.</p></div>
+          <div class="film-step"><div class="film-step-num">4</div><p>The pivot from Samson's story to "your life right now" is the most important moment of the video. Slow down here. Make eye contact. Let the weight of it land.</p></div>
+          <div class="film-step"><div class="film-step-num">5</div><p>The Overcomer mention comes in at the end — the "tool you have at your disposal." Don't oversell it. One clean sentence.</p></div>
+          <div class="film-step"><div class="film-step-num">6</div><p>Close hard on the "weak men" line — that's your retention anchor. Don't soften it. The reference didn't.</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Script</div>
+        <div class="script-block">
+          <span class="stage">[Open cold — gravitas from the first word]</span><br><br>
+          The strongest man in the entire Bible was killed by lust.<br><br>
+          Samson was a beast. He defeated entire armies by himself. God gave this man a gift that no one on earth could match.<br><br>
+          But literally none of it mattered. Because he could not control this one desire.<br><br>
+          Delilah didn't defeat Samson because she was stronger than him. She defeated him with temptation.<br><br>
+          <span class="stage">[Pause. Let this land.]</span><br><br>
+          And I think the most painful part of that entire story is — he knew exactly what was happening. But he kept going back anyway.<br><br>
+          His story is synonymous with what's going on in your life right now.<br><br>
+          The temptation that killed Samson is the exact thing you need to block out of your life entirely. And unlike Samson, you actually have tools to help you do it.<br><br>
+          <span class="stage">[Measured, direct delivery]</span><br><br>
+          One of those tools is an app called Overcomer. Built specifically for this fight — AI support when urges hit, streak tracking, daily accountability. So you're not relying on willpower alone the way Samson did.<br><br>
+          Because here's the truth — and I hate to be the one to say it:<br><br>
+          You could bench press 315 pounds. You could have money in the bank. You could have everything you ever wanted.<br><br>
+          But if you cannot overcome lust — you are a weak man.<br><br>
+          <span class="stage">[Final beat — look straight into camera]</span><br><br>
+          And weak men don't lead happy families. They don't build lasting marriages. They don't raise children who look up to them.<br><br>
+          The world needs strong men right now. Be one of them.
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Text Hooks (On Screen)</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">the strongest man in the bible was killed by lust</div>
+          <div class="hook-card best">samson had everything. then he kept going back anyway</div>
+          <div class="hook-card">if samson couldn't beat this alone, what makes you think you can?</div>
+          <div class="hook-card">weak men don't lead happy families</div>
+          <div class="hook-card">god gave him everything. lust took it all</div>
+          <div class="hook-card">his story sounds exactly like yours right now</div>
+          <div class="hook-card">the world needs strong men. are you one of them?</div>
+          <div class="hook-card">she didn't defeat him with strength. she defeated him with temptation</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Spoken Hooks</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">"The strongest man in the entire Bible was killed by lust."</div>
+          <div class="hook-card best">"Samson was a beast. He defeated entire armies by himself. And it still wasn't enough."</div>
+          <div class="hook-card">"God gave Samson a gift no one on earth could match. But he could not control this one desire. And it cost him everything."</div>
+          <div class="hook-card">"The most painful part of the Samson story? He knew exactly what was happening. And he kept going back anyway."</div>
+          <div class="hook-card">"His story is synonymous with what's going on in your life right now."</div>
+          <div class="hook-card">"You could have everything you ever wanted. But if you cannot overcome lust — you are a weak man."</div>
+          <div class="hook-card">"Weak men don't lead happy families. They don't build lasting marriages."</div>
+          <div class="hook-card">"The world needs strong men right now. Be one of them."</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Execution Notes</div>
+        <div class="notes-block">
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Watch the reference video minimum twice before filming. The delivery IS the format. Without that preacher-level conviction, this video falls flat completely.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>"Weak man" line must land hard. Do NOT soften it, hedge it, or add "but you can change." Deliver it exactly as written. That's what drives saves and shares.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>The pivot from Samson → "your life right now" is everything. Slow down here. Pause after it. This is the moment the viewer realizes the story is about them.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Overcomer mention = one sentence, same tone, no hard sell. It's "a tool you have that Samson didn't." That's the frame.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>This is the highest-faith format in the strategy. Keep ALL faith language — God, lust, temptation, families, marriages. Don't water it down.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT 5 -->
+
+  <div class="format-card" id="f5">
+    <div class="format-header" onclick="toggle('f5')">
+      <div class="format-num">5</div>
+      <div class="format-title-block">
+        <div class="format-name">Confessional Webcam</div>
+        <div class="format-meta">Raw · Emotional testimony · journalwithace framework · Low production</div>
+      </div>
+      <div class="format-tags">
+        <span class="tag tag-raw">Raw</span>
+      </div>
+      <div class="chevron open" id="f5-chev">▾</div>
+    </div>
+    <div class="format-body open" id="f5-body">
+      <div class="section">
+        <div class="section-label">Reference Video</div>
+        <a class="ref-link" href="https://www.tiktok.com/@journalwithace/video/7623644106559933710" target="_blank">▶ TikTok — @journalwithace — Confessional Format</a>
+      </div>
+      <div class="section">
+        <div class="info-grid">
+          <div class="info-box"><div class="label">Audience</div><div class="value">Men who've relapsed and feel ashamed. Daniel persona — struggling alone, doesn't want to tell anyone.</div></div>
+          <div class="info-box"><div class="label">Tone</div><div class="value">Vulnerable, raw, real. No polish. This is a person processing, not performing.</div></div>
+          <div class="info-box"><div class="label">Setting</div><div class="value">Bedroom/desk. Webcam or front camera. Headphones optional. Low production is the point.</div></div>
+          <div class="info-box"><div class="label">Runtime</div><div class="value">25–40 seconds. Short and gut-punch. Reference was 35 seconds.</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">How to Film</div>
+        <div class="film-block">
+          <div class="film-step"><div class="film-step-num">1</div><p>Webcam or front camera — slightly below eye level, like you're actually at your desk. This is not a polished talking head. It should look like someone talking to themselves or into a camera at 1am.</p></div>
+          <div class="film-step"><div class="film-step-num">2</div><p>Background: your actual room. Messy is fine. Authentic is the whole point. Do NOT clean it up or add ring lighting.</p></div>
+          <div class="film-step"><div class="film-step-num">3</div><p>No music. No overlays except text hook at the start. The rawness is the hook.</p></div>
+          <div class="film-step"><div class="film-step-num">4</div><p>Delivery: slow, heavy, like you're actually ashamed and working through it. Not dramatic acting — understated realism. Think: someone who just relapsed and is being honest with themselves.</p></div>
+          <div class="film-step"><div class="film-step-num">5</div><p>Add large emotional text overlays mid-video matching key lines — like the reference. "You know, I'm disgusted with myself" style. White text, simple font, centered.</p></div>
+          <div class="film-step"><div class="film-step-num">6</div><p>Overcomer mention at the end — not a plug, a solution. Like you actually found the thing that helped after years of failing alone.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Script</div>
+        <div class="script-block">
+          <span class="stage">[Open mid-thought — like you've been sitting with this. Text overlay: "You know, I'm disgusted with myself because lust ruined everything."]</span><br><br>
+          You know, I'm disgusted with myself because lust ruined everything.<br><br>
+          There's nothing that can ruin your life quicker than this. And it was never about the guilt. It was never about the shame.<br><br>
+          It was the breaking of the promises I made to myself. The person I always wanted to be — and kept failing to become.<br><br>
+          <span class="stage">[Pause. Look slightly away, then back to camera]</span><br><br>
+          If I could go back and save myself — I wish I knew there were tools built for this. I wish I knew how to actually flee from it instead of just white-knuckling through.<br><br>
+          I wish I knew about Overcomer before I wasted years relapsing alone. It's an app — streak tracking, real accountability, AI support right when urges hit. It's the thing I needed and didn't have.<br><br>
+          <span class="stage">[Quiet close — no CTA energy. Just honesty]</span><br><br>
+          So I didn't end up wasting more of my life. And ruining everything I'm still trying to build.
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Text Hooks (On Screen)</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">lust ruined everything and i'm just now admitting it</div>
+          <div class="hook-card best">i'm disgusted with myself. because 🌽 cost me things i can't get back</div>
+          <div class="hook-card">the shame isn't even the worst part. it's the promises i broke to myself</div>
+          <div class="hook-card">i keep saying i'll stop. and i always go back</div>
+          <div class="hook-card">if i could go back and save my younger self, i'd show him this</div>
+          <div class="hook-card">years of relapsing alone. this is what it actually cost me</div>
+          <div class="hook-card">nobody talks about how much 🌽 quietly destroys</div>
+          <div class="hook-card">i thought willpower would be enough. it wasn't</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Spoken Hooks</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">"You know, I'm disgusted with myself because lust ruined everything."</div>
+          <div class="hook-card best">"There's nothing that can ruin your life in a relationship quicker than this. And it was never about the guilt."</div>
+          <div class="hook-card">"It was the breaking of the promises I made to myself. The person I always wanted to be — and kept failing to become."</div>
+          <div class="hook-card">"If I could go back and save myself, I wish I knew there were tools built for this."</div>
+          <div class="hook-card">"I kept saying I'd stop. And I always went back."</div>
+          <div class="hook-card">"I wasted years relapsing alone because I didn't know something like this existed."</div>
+          <div class="hook-card">"It was never about motivation. It was about having the right structure when the urge actually hit."</div>
+          <div class="hook-card">"So I didn't end up wasting more of my life and ruining everything I'm still trying to build."</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Execution Notes</div>
+        <div class="notes-block">
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Do NOT add ring lighting, clean your background, or polish this. The low production IS the format. Any production value kills the authenticity and tanks the video.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Large text overlays mid-video matching key emotional lines — reference journalwithace exactly. These drive silent-watch retention and saves.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Overcomer mention must feel like a real discovery, not a pivot into an ad. You found it after years of failing. Keep that energy.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Watch the reference video once. Notice how Ace barely looks at the camera at times. That's intentional — it's real. Mirror it.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Keep it 25–40 seconds. 35 seconds got 18.1K likes. Short and raw beats long and produced in this format every time.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>No music. No overlays except the text hook and emotional text mid-video. Let the silence work.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT 6 -->
+
+  <div class="format-card" id="f6">
+    <div class="format-header" onclick="toggle('f6')">
+      <div class="format-num">6</div>
+      <div class="format-title-block">
+        <div class="format-name">Brain Scan Green Screen</div>
+        <div class="format-meta">Science visual · Green screen · Personal story · benvbennett framework</div>
+      </div>
+      <div class="format-tags">
+        <span class="tag tag-sci">Science</span>
+        <span class="tag tag-edu">Educational</span>
+      </div>
+      <div class="chevron open" id="f6-chev">▾</div>
+    </div>
+    <div class="format-body open" id="f6-body">
+      <div class="section">
+        <div class="section-label">Reference Video</div>
+        <a class="ref-link" href="https://www.tiktok.com/@benvbennett/video/7385720480604409130" target="_blank">▶ TikTok — @benvbennett — Brain Scan Format</a>
+      </div>
+      <div class="section">
+        <div class="info-grid">
+          <div class="info-box"><div class="label">Audience</div><div class="value">Skeptics and self-improvement men who respond to data over emotion. Marcus persona.</div></div>
+          <div class="info-box"><div class="label">Tone</div><div class="value">Informative, personal, slightly shocking. Science-backed credibility with a real story.</div></div>
+          <div class="info-box"><div class="label">Setting</div><div class="value">Green screen background — brain scan image fills the entire background. Creator in foreground.</div></div>
+          <div class="info-box"><div class="label">Runtime</div><div class="value">40–60 seconds</div></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">How to Film</div>
+        <div class="film-block">
+          <div class="film-step"><div class="film-step-num">1</div><p>Green screen setup. Background image: a side-by-side brain scan comparison — Normal Brain / Brain on Heroin / Brain on Corn. Source or recreate a clean version of this. The image fills the entire background.</p></div>
+          <div class="film-step"><div class="film-step-num">2</div><p>Creator stands or sits in frame — visible from chest up. The brain image is behind them, fully visible. Use your finger or gesture to point to specific areas of the scan as you reference them.</p></div>
+          <div class="film-step"><div class="film-step-num">3</div><p>Add text labels on the brain scans: "HERE'S YOUR BRAIN," "HERE'S YOUR BRAIN ON HEROIN," "HERE'S YOUR BRAIN ON CORN." Match the reference video's on-screen label style exactly.</p></div>
+          <div class="film-step"><div class="film-step-num">4</div><p>Point to the frontal lobe region of the "corn" brain when mentioning impulse control, memory, emotions. Make it visual — this is the whole point of green screen.</p></div>
+          <div class="film-step"><div class="film-step-num">5</div><p>Personal story section (addiction for X years): deliver this direct to camera, not pointing at the scan. This is your truth. Then pivot to Overcomer as the solution.</p></div>
+          <div class="film-step"><div class="film-step-num">6</div><p>Auto captions ON. Text labels on the brain scan ON.</p></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Script</div>
+        <div class="script-block">
+          <span class="stage">[Green screen background: brain scan comparison image. Text labels on image: "HERE'S YOUR BRAIN" / "HERE'S YOUR BRAIN ON HEROIN" / "HERE'S YOUR BRAIN ON CORN." Creator in foreground.]</span><br><br>
+          Check this out. This is a brain scan of a normal brain, a brain on heroin, and a brain on corn.<br><br>
+          Pretty crazy. What it's showing is a lack of brain activity — specifically a lack of blood flow — mainly taking place at the front of the brain.<br><br>
+          <span class="stage">[Point to frontal lobe region of the "corn" brain]</span><br><br>
+          The frontal lobe. Which is responsible for things like memory, emotions, impulse control, problem solving, and social interactions.<br><br>
+          What this scan shows is that watching corn inhibits your brain functioning and stops you from performing at your best. In every area of your life.<br><br>
+          <span class="stage">[Look directly to camera — personal turn]</span><br><br>
+          I struggled with this for years. And I had no idea why I couldn't focus, why I kept procrastinating, why my confidence was gone. I thought it was just who I was.<br><br>
+          When I started getting serious about quitting, the thing that actually helped was having structure in the moment — not just motivation. That's what Overcomer is built for. Real-time support when urges hit, streak tracking, accountability. It treats this like the addiction the brain scan proves it actually is.<br><br>
+          <span class="stage">[Direct to camera — close]</span><br><br>
+          Let me know in the comments if you've noticed the effects of this. And if you're ready to actually do something about it — link's in the bio.
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Text Hooks (On Screen)</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">your brain on 🌽 looks like your brain on heroin 🧠</div>
+          <div class="hook-card best">this brain scan will make you want to quit 🌽 today</div>
+          <div class="hook-card">the science of why 🌽 is destroying your focus and confidence</div>
+          <div class="hook-card">here's your brain on 🌽 (it's not good)</div>
+          <div class="hook-card">frontal lobe damage from 🌽 is real. here's the proof</div>
+          <div class="hook-card">i had no idea 🌽 was doing this to my brain for years</div>
+          <div class="hook-card">this is why you can't focus, procrastinate, and feel foggy</div>
+          <div class="hook-card">brain scans don't lie. 🌽 is doing this to you right now</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Spoken Hooks</div>
+        <div class="hooks-grid">
+          <div class="hook-card best">"Check this out. This is a brain scan of a normal brain, a brain on heroin, and a brain on corn."</div>
+          <div class="hook-card best">"What this scan shows is a lack of blood flow — mainly in the frontal lobe. The part of your brain that controls impulse, memory, and focus."</div>
+          <div class="hook-card">"Watching corn inhibits your brain the same way heroin does. That's not an opinion — that's what the scan shows."</div>
+          <div class="hook-card">"I struggled with this for years and had no idea why I couldn't focus or stay motivated. This is why."</div>
+          <div class="hook-card">"The frontal lobe controls impulse control, emotions, problem solving. This is what corn does to it."</div>
+          <div class="hook-card">"I thought the procrastination and brain fog was just who I was. It wasn't. This is what was causing it."</div>
+          <div class="hook-card">"When I started getting serious about quitting, the thing that actually worked was structure in the moment — not just motivation."</div>
+          <div class="hook-card">"Let me know in the comments if you've noticed the effects of this."</div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label">Execution Notes</div>
+        <div class="notes-block">
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Green screen background is NON-NEGOTIABLE for this format. Without the brain scan image behind you, this is just a talking head and loses everything that makes it work.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Text labels on the brain scan MUST match the reference: "HERE'S YOUR BRAIN" / "HERE'S YOUR BRAIN ON HEROIN" / "HERE'S YOUR BRAIN ON CORN." This is the scroll-stopper.</div></div>
+          <div class="note-item critical"><div class="note-icon">🚨</div><div>Point at the scan when referencing the frontal lobe. Make it visual — if you're not gesturing to the image, you've wasted the green screen setup.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Watch the reference video — note how benvbennett uses the image + personal story combo. Science gives credibility, personal story creates connection. Both are required.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>The comment CTA at the end ("let me know if you've noticed the effects") is a proven comment-driver in this format. Keep it exactly as written.</div></div>
+          <div class="note-item"><div class="note-icon">✓</div><div>Auto captions ON. This format works well on silent scroll — the brain scan image plus text labels hook silent viewers before they even hear a word.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OUTREACH MESSAGES -->
+
+  <div class="outreach-section" id="outreach">
+    <div class="outreach-title">Outreach Messages</div>
+    <div class="outreach-tabs">
+      <div class="outreach-tab active" onclick="switchTab('creator')">Creator Team</div>
+      <div class="outreach-tab" onclick="switchTab('client')">Client Message</div>
+    </div>
+
+```
+<div class="outreach-msg active" id="msg-creator">NEW STRATEGY DROP — OVERCOMER APP 🔥
+```
+
+Alright team, we’re fully revamping the Overcomer content strategy. New formats, new direction, new energy. This is the doc — read it before you film anything.
+
+Here’s what we’re running:
+
+Format 1 — Spreading Awareness (Stat-led talking head)
+Format 2 — Candle Format (Faith-based, intimate, screen recording overlay)
+Format 3 — 6 Steps to Defeat Lust (Faith + discipline listicle)
+Format 4 — Samson Bible Story (Heavy faith monologue, strong man identity)
+Format 5 — Confessional Webcam (Raw, emotional, low production)
+Format 6 — Brain Scan Green Screen (Science visual + personal story)
+
+NON-NEGOTIABLES:
+🚨 WATCH the reference video for your format before filming. Every time.
+🚨 NEVER say “porn” — always “corn” or “adult content.” This is a ban risk.
+🚨 Follow the script closely. Do not freestyle or improvise the structure.
+🚨 No intros, no “hey guys.” Every format opens cold on the hook.
+🚨 If you’re unsure about ANYTHING — ask before you film. Don’t guess.
+
+This strategy is built to perform. Now let’s execute it.
+</div>
+
+```
+<div class="outreach-msg" id="msg-client">Hi [Client],
+```
+
+Here’s a full breakdown of the new Overcomer content strategy we’ve built out. Six formats, each targeting a different angle and audience segment — designed to work together as a complete content ecosystem across TikTok, Instagram, and Facebook.
+
+Format 1 — Spreading Awareness
+Stat-led, educational tone. Positions corn addiction as a legitimate behavioral health issue and introduces Overcomer as the first real solution. Targets men in the self-improvement space who don’t yet know the app exists.
+
+Format 2 — Candle Format
+Short, intimate, faith-forward. Filmed with a candle for warmth and atmosphere. Speaks directly to the man fighting alone at night. Includes a clean 3–5 second app screen recording. Targets your core faith-driven audience.
+
+Format 3 — 6 Steps to Defeat Lust
+Practical listicle framework with faith undertones. Drives high completion rates through numbered steps and delivers Overcomer as the accountability layer in Step 6. Broad appeal across all three personas.
+
+Format 4 — Samson Bible Story
+High-conviction faith monologue using the Samson story as a direct mirror to the viewer’s struggle. Strongest faith-forward content in the strategy. Targets men who see themselves as strong but are losing this specific battle.
+
+Format 5 — Confessional Webcam
+Raw, low-production, emotional testimony. Short (25–40 seconds) and high-impact. Drives saves and shares. Targets men who’ve relapsed and are in a shame cycle — speaks their internal language back to them.
+
+Format 6 — Brain Scan Green Screen
+Science-backed visual format using brain scan comparisons. Credibility play for skeptics and data-oriented self-improvement viewers. Strong comment engagement driver.
+
+Our approach across all formats: Overcomer is never positioned as a product being sold — it’s positioned as a discovery, a tool, or the natural solution to a problem the video just made viscerally real. That’s what makes organic UGC convert.
+
+We’ll be moving into the execution and testing window now. Happy to walk through any of these in more detail.
+
+— EVO
+</div>
+
+  </div>
+
+</div>
+
+<script>
+function toggle(id) {
+  const body = document.getElementById(id + '-body');
+  const chev = document.getElementById(id + '-chev');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chev.classList.toggle('open', !isOpen);
+}
+function expandAll() {
+  ['f1','f2','f3','f4','f5','f6'].forEach(id => {
+    document.getElementById(id+'-body').classList.add('open');
+    document.getElementById(id+'-chev').classList.add('open');
+  });
+}
+function collapseAll() {
+  ['f1','f2','f3','f4','f5','f6'].forEach(id => {
+    document.getElementById(id+'-body').classList.remove('open');
+    document.getElementById(id+'-chev').classList.remove('open');
+  });
+}
+function scrollTo(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+}
+function switchTab(tab) {
+  document.querySelectorAll('.outreach-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.outreach-msg').forEach(m => m.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('msg-' + tab).classList.add('active');
+}
+</script>
+
+</body>
+</html>
